@@ -1,0 +1,54 @@
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🐉</span><span>Dragon Ball <small>Personajes</small></span></div>
+  <span class="api-status"><i></i> Datos de Dragon Ball API</span>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">EXPLORA EL UNIVERSO DRAGON BALL</p>
+    <h1>Personajes</h1>
+    <p>Busca tus personajes favoritos y conoce sus características.</p>
+  </section>
+
+  <section class="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Lista de personajes</h2>
+    <div class="toolbar">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input [(ngModel)]="busqueda" (keyup.enter)="buscar()" placeholder="Escribe un nombre..." aria-label="Buscar personaje">
+        <button *ngIf="busqueda" class="clear-search" (click)="busqueda=''; buscar()" aria-label="Limpiar búsqueda">×</button>
+      </label>
+      <label class="filter-box">Raza
+        <select [(ngModel)]="filtroRaza" (change)="cambiarRaza()" aria-label="Filtrar por raza">
+          <option *ngFor="let raza of razas" [value]="raza">{{raza}}</option>
+        </select>
+      </label>
+      <button class="search-button" (click)="buscar()">Buscar</button>
+    </div>
+    <p class="results-label">{{busqueda ? 'Resultados para “' + busqueda + '”' : 'Personajes del universo Dragon Ball'}}</p>
+
+    <div class="loading-state" *ngIf="cargando"><span class="loader"></span><p>Cargando personajes...</p></div>
+    <div class="error-state" *ngIf="error && !cargando"><b>No se pudieron cargar los personajes</b><p>{{error}}</p><button (click)="cargarPersonajes()">Intentar de nuevo</button></div>
+    <div class="empty-state" *ngIf="!cargando && !error && personajes.length === 0"><b>No se encontraron personajes</b><p>Prueba con otro nombre o cambia la raza.</p><button (click)="busqueda=''; filtroRaza='Todas'; buscar()">Limpiar búsqueda</button></div>
+
+    <div class="character-grid" *ngIf="!cargando && !error && personajes.length">
+      <article class="character-card" *ngFor="let personaje of personajes">
+        <div class="card-image"><img [src]="personaje.image" [alt]="'Imagen de ' + personaje.name" loading="lazy"></div>
+        <div class="card-info">
+          <h3>{{personaje.name}}</h3>
+          <p><b>Raza:</b> {{personaje.race || 'Desconocida'}} <span>·</span> <b>Género:</b> {{personaje.gender || 'Desconocido'}}</p>
+          <p><b>Nivel de poder:</b> {{personaje.ki || 'Desconocido'}}</p>
+          <p class="description">{{personaje.description || 'Sin descripción disponible.'}}</p>
+        </div>
+      </article>
+    </div>
+
+    <nav class="pagination" *ngIf="!cargando && !error && personajes.length" aria-label="Paginación">
+      <button (click)="irPagina(-1)" [disabled]="pagina <= 1">← Anterior</button>
+      <span>Página {{pagina}} de {{totalPaginas}}</span>
+      <button (click)="irPagina(1)" [disabled]="pagina >= totalPaginas">Siguiente →</button>
+    </nav>
+  </section>
+</main>
+
+<footer><a href="https://web.dragonball-api.com/documentation" target="_blank" rel="noreferrer">Dragon Ball API</a></footer>

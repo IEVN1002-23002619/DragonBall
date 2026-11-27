@@ -1,0 +1,51 @@
+{
+  "cacheEntries": {
+    "ngsw:/:1:data:dragon-ball-api:cache": [
+      "https://dragonball-api.com/api/characters?page=1&limit=100"
+    ],
+    "ngsw:/:db:1:data:dragon-ball-api:lru": [
+      "http://127.0.0.1:4400/lru"
+    ],
+    "ngsw:/:db:1:data:dragon-ball-api:age": [
+      "http://127.0.0.1:4400/https://dragonball-api.com/api/characters?page=1&limit=100"
+    ],
+    "ngsw:/:1:data:dragon-ball-images:cache": [
+      "https://dragonball-api.com/characters/bulma.webp",
+      "https://dragonball-api.com/characters/Krilin_Universo7.webp",
+      "https://dragonball-api.com/characters/Freezer.webp",
+      "https://dragonball-api.com/characters/Tenshinhan_Universo7.webp",
+      "https://dragonball-api.com/characters/dodoria.webp",
+      "https://dragonball-api.com/characters/zarbon.webp",
+      "https://dragonball-api.com/characters/picolo_normal.webp",
+      "https://dragonball-api.com/characters/gohan.webp",
+      "https://dragonball-api.com/characters/ginyu.webp",
+      "https://dragonball-api.com/characters/celula.webp",
+      "https://dragonball-api.com/characters/vegeta_normal.webp",
+      "https://dragonball-api.com/characters/goku_normal.webp"
+    ],
+    "ngsw:/:db:1:data:dragon-ball-images:lru": [
+      "http://127.0.0.1:4400/lru"
+    ],
+    "ngsw:/:db:1:data:dragon-ball-images:age": [
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/bulma.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/Krilin_Universo7.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/Freezer.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/Tenshinhan_Universo7.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/dodoria.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/zarbon.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/picolo_normal.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/gohan.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/ginyu.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/celula.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/vegeta_normal.webp",
+      "http://127.0.0.1:4400/https://dragonball-api.com/characters/goku_normal.webp"
+    ]
+  },
+  "offline": {
+    "online": false,
+    "controller": true,
+    "cards": 12,
+    "first": "Goku",
+    "imageWidth": 870
+  }
+}
