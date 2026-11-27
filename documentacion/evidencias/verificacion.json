@@ -1,8 +1,8 @@
 {
   "pwa": {
     "controller": true,
-    "worker": "http://127.0.0.1:4400/ngsw-worker.js",
-    "manifestUrl": "http://127.0.0.1:4400/manifest.webmanifest",
+    "worker": "http://127.0.0.1:8080/ngsw-worker.js",
+    "manifestUrl": "http://127.0.0.1:8080/manifest.webmanifest",
     "manifestName": "Dragon Ball: Personajes",
     "shortName": "Dragon Ball",
     "iconCount": 2
@@ -16,7 +16,7 @@
     "controlled": true
   },
   "workerHealthy": true,
-  "workerState": "NGSW Debug Info:\n\nDriver version: 22.3.0\nDriver state: NORMAL ((nominal))\nLatest manifest hash: e32cb371f37aede0a6471dded37b67b5cda47f94\nLast update check: 2s278u\n\n=== Version e32cb371f37aede0a6471dded37b67b5cda47f94 ===\n\nClients: cd565b84-c002-4ec2-97d3-56bbafe9fc39, be1144de-5879-4daa-b380-e5452f162960, e5e29814-17b2-424b-9e2a-532d6b16dc0c\n\n=== Idle Task Queue ===\nLast update tick: 223u\nLast update run: never\nTask queue:\n * init post-load (clea",
+  "workerState": "NGSW Debug Info:\n\nDriver version: 22.3.0\nDriver state: NORMAL ((nominal))\nLatest manifest hash: ae07f3afbed21e771c521035bf86fa3040a2f589\nLast update check: 3s70u\n\n=== Version ae07f3afbed21e771c521035bf86fa3040a2f589 ===\n\nClients: 717cf306-9ea5-4031-9012-adec1d016548, 533aca13-9436-4f57-9010-6b4963e2fdbc, 5798b51f-198d-456f-b273-7b8c8b5c4af1\n\n=== Idle Task Queue ===\nLast update tick: 142u\nLast update run: never\nTask queue:\n * init post-load (clean",
   "manifestErrors": [],
   "manifestDisplay": "kUndefined"
 }

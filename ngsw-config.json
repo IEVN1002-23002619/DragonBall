@@ -38,7 +38,11 @@
     },
     {
       "name": "dragon-ball-images",
-      "urls": ["https://dragonball-api.com/characters/**"],
+      "urls": [
+        "https://dragonball-api.com/characters/**",
+        "https://dragonball-api.com/transformaciones/**",
+        "https://dragonball-api.com/planetas/**"
+      ],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 100,

@@ -49,9 +49,11 @@ ServiceWorkerModule.register('ngsw-worker.js', {
 
 `ngsw-config.json` precarga los recursos principales de la aplicación y configura grupos de datos con estrategia `freshness`. Las respuestas de `https://dragonball-api.com/api/**` se conservan hasta un día y las imágenes de `https://dragonball-api.com/characters/**` hasta siete días, con un límite de 100 respuestas por grupo y un tiempo de espera de cinco segundos. Si no hay conexión, Angular Service Worker puede servir la respuesta previamente guardada. La primera visita debe realizarse en línea para llenar la caché.
 
-El manifiesto `public/manifest.webmanifest` declara el nombre **Dragon Ball: Personajes**, el modo `standalone`, el idioma `es-MX`, los colores y los iconos PNG de 192 y 512 píxeles. Los iconos se diseñaron para esta práctica como una esfera naranja con cuatro estrellas.
+El manifiesto `public/manifest.webmanifest` declara el nombre **Dragon Ball: Personajes**, el modo `standalone`, el idioma `es-MX`, los colores y los iconos PNG de 192 y 512 píxeles. Los iconos se diseñaron para esta práctica como una esfera naranja con cuatro estrellas. También se incluye el icono de inicio para dispositivos Apple.
 
-Para instalar la app, se debe servir la compilación de producción en HTTPS o en `localhost`, abrirla en un navegador compatible y elegir la opción de instalar aplicación del menú del navegador. El modo de desarrollo `ng serve` sirve para editar la interfaz; no sirve para verificar la instalación PWA.
+Para instalar la app localmente, ejecuta `npm install` y después `npm run serve:pwa`. El comando compila la versión de producción y la sirve en `http://localhost:8080`. En un navegador compatible, elige Instalar aplicación en el menú. Para publicarla, sirve el contenido de `dist/DragonBall/browser` en un hosting HTTPS. El modo de desarrollo `ng serve` sirve para editar la interfaz; no registra el service worker.
+
+Para verificar el modo sin conexión, abre la versión PWA, carga el catálogo y espera a que aparezcan las imágenes. Luego desconecta Internet y recarga. En la práctica, la aplicación conservó 12 tarjetas y la imagen de Goku con `navigator.onLine` en `false` y el Service Worker en estado `NORMAL`.
 
 ## 4. Evidencias y verificación
 
@@ -65,11 +67,14 @@ Las capturas de `documentacion/evidencias/` se obtuvieron de la compilación de 
 
 La verificación se realizó con Microsoft Edge en un perfil aislado. La página confirmó un manifiesto válido con dos iconos y el service worker activo. Después de cargar el catálogo en línea, se desactivó la conexión del navegador y se recargó la aplicación. Se conservaron 12 tarjetas y la imagen de Goku cargó desde caché. El resultado se limita a los datos e imágenes que se habían solicitado mientras había conexión.
 
-La compilación se revisó con:
+La PWA se ejecuta localmente con:
 
 ```bash
-npm run build
+npm install
+npm run serve:pwa
 ```
+
+El comando compila la versión de producción y la sirve en `http://localhost:8080`. La compilación también se revisó correctamente.
 
 ## 5. Conclusiones
 
