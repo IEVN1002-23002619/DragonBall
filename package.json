@@ -6,6 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "build:pwa": "ng build --configuration production",
+    "build:pages": "ng build --configuration production --base-href /DragonBall/",
     "serve:pwa": "npm run build:pwa && http-server dist/DragonBall/browser -p 8080 -c-1",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

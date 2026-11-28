@@ -1,6 +1,11 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit } from '@angular/core';
 import { DragonBallService } from './services/dragon-ball.service';
 import { Personaje, RespuestaPersonajes } from './personajes';
+
+interface EventoInstalacionPwa extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
 
 @Component({
   selector: 'app-root',
@@ -17,11 +22,41 @@ export class App implements OnInit {
   cargando = false;
   error = '';
   imagenesVisibles = true;
+  instalable = false;
+  mostrarGuiaInstalacion = false;
+  private eventoInstalacion: EventoInstalacionPwa | null = null;
+  private readonly esIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   razas = ['Todas', 'Saiyan', 'Human', 'Namekian', 'Frieza Race', 'Android', 'Majin'];
 
   constructor(private dragonBallService: DragonBallService, private changeDetector: ChangeDetectorRef) {}
 
   ngOnInit(): void { this.cargarPersonajes(); }
+
+  @HostListener('window:beforeinstallprompt', ['$event'])
+  prepararInstalacion(evento: Event): void {
+    evento.preventDefault();
+    this.eventoInstalacion = evento as EventoInstalacionPwa;
+    this.instalable = true;
+  }
+
+  @HostListener('window:appinstalled')
+  aplicacionInstalada(): void {
+    this.instalable = false;
+    this.mostrarGuiaInstalacion = false;
+    this.eventoInstalacion = null;
+  }
+
+  async instalarAplicacion(): Promise<void> {
+    if (!this.eventoInstalacion) {
+      this.mostrarGuiaInstalacion = this.esIos && !this.mostrarGuiaInstalacion;
+      return;
+    }
+
+    await this.eventoInstalacion.prompt();
+    const eleccion = await this.eventoInstalacion.userChoice;
+    if (eleccion.outcome === 'accepted') this.instalable = false;
+    this.eventoInstalacion = null;
+  }
 
   cargarPersonajes(): void {
     this.cargando = true;

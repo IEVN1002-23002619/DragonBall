@@ -35,6 +35,16 @@ El comando compila la aplicación para producción y sirve el resultado con cach
 
 Para publicarla, sube `dist/DragonBall/browser` a un hosting con HTTPS. El Service Worker se activa en la compilación de producción y puede tardar unos segundos tras la primera carga en tomar control de la página.
 
+### Instalar en un teléfono
+
+- **Android:** abre el sitio publicado en HTTPS con Chrome o Edge. Cuando el navegador ofrezca la instalación, toca **Instalar app** dentro de la página o selecciona **Instalar aplicación** en el menú.
+- **iPhone o iPad:** abre el sitio publicado en HTTPS con Safari, toca **Compartir** y selecciona **Agregar a pantalla de inicio**. La página muestra esta indicación al tocar **Cómo instalar**.
+- **Sin conexión:** primero abre la aplicación con Internet y espera a que se cargue el catálogo. Después, la aplicación puede mostrar el catálogo e imágenes consultados desde la caché.
+
+### Publicar para instalar desde cualquier teléfono
+
+El workflow `.github/workflows/deploy.yml` compila y publica el proyecto al hacer push a `main`. Para habilitar la primera publicación, en GitHub abre **Settings → Pages** del repositorio y elige **GitHub Actions** como fuente de publicación. Cuando termine el workflow, la dirección HTTPS del proyecto será `https://ievn1002-23002619.github.io/DragonBall/`. Esa dirección es la que debes abrir en el móvil para instalar la app. Cada push posterior actualizará el sitio.
+
 Para revisar el uso sin conexión, carga la app y el catálogo mientras hay Internet. Espera a que carguen las tarjetas e imágenes; después desconecta Internet y recarga. Se muestran los datos e imágenes que quedaron guardados. La primera visita necesita conexión.
 
 ## API y caché

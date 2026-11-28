@@ -53,6 +53,10 @@ El manifiesto `public/manifest.webmanifest` declara el nombre **Dragon Ball: Per
 
 Para instalar la app localmente, ejecuta `npm install` y después `npm run serve:pwa`. El comando compila la versión de producción y la sirve en `http://localhost:8080`. En un navegador compatible, elige Instalar aplicación en el menú. Para publicarla, sirve el contenido de `dist/DragonBall/browser` en un hosting HTTPS. El modo de desarrollo `ng serve` sirve para editar la interfaz; no registra el service worker.
 
+En Android, el botón **Instalar app** aparece cuando Chrome o Edge ofrece el evento de instalación. En iPhone o iPad, Safari permite agregarla desde **Compartir > Agregar a pantalla de inicio**; la página incluye una guía para ese procedimiento. El diseño reorganiza la búsqueda y el catálogo para el ancho del teléfono y deja que la pantalla rote.
+
+Para instalarla en un teléfono fuera de la computadora, el repositorio incluye el workflow `.github/workflows/deploy.yml`, que publica una compilación con base `/DragonBall/` en GitHub Pages. En la configuración **Settings > Pages** del repositorio se debe elegir **GitHub Actions** como fuente inicial; cuando termina el workflow, la versión HTTPS queda en `https://ievn1002-23002619.github.io/DragonBall/`. La dirección local `localhost:8080` solo funciona en el mismo dispositivo que ejecuta el servidor.
+
 Para verificar el modo sin conexión, abre la versión PWA, carga el catálogo y espera a que aparezcan las imágenes. Luego desconecta Internet y recarga. En la práctica, la aplicación conservó 12 tarjetas y la imagen de Goku con `navigator.onLine` en `false` y el Service Worker en estado `NORMAL`.
 
 ## 4. Evidencias y verificación

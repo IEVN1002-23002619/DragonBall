@@ -1,7 +1,13 @@
 <header class="topbar">
   <div class="brand"><span class="brand-icon">🐉</span><span>Dragon Ball <small>Personajes</small></span></div>
-  <span class="api-status"><i></i> Datos de Dragon Ball API</span>
+  <div class="top-actions">
+    <button *ngIf="instalable || mostrarGuiaInstalacion" class="install-button" type="button" (click)="instalarAplicacion()">
+      {{instalable ? 'Instalar app' : 'Cómo instalar'}}
+    </button>
+    <span class="api-status"><i></i> Datos de Dragon Ball API</span>
+  </div>
 </header>
+<p class="install-help" *ngIf="mostrarGuiaInstalacion">En Safari, toca <b>Compartir</b> y elige <b>Agregar a pantalla de inicio</b>.</p>
 
 <main>
   <section class="intro">
